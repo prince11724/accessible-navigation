@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+textarea {
+    resize: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #4facfe;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+.card {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+.emergency {
+    background: red;
+}
+
+.emergency:hover {
+    background: darkred;
+}
+video {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+.option.active {
+  border-color: #4f8cff;
+  background: rgba(79, 140, 255, 0.15);
+}
+.large-text {
+  font-size: 18px;
+}
+
+.high-contrast {
+  background: black !important;
+  color: yellow !important;
+}
+
+.reduce-motion * {
+  transition: none !important;
+  animation: none !important;
+}

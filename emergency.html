@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency SOS</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone {
+      width: 390px;
+      min-height: 760px;
+      background: radial-gradient(circle at top, #35182e, #081126 65%);
+      color: white;
+      padding: 35px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .close {
+      position: absolute;
+      right: 25px;
+      top: 25px;
+      font-size: 34px;
+      color: #ddd;
+      cursor: pointer;
+    }
+
+    .glow {
+      width: 230px;
+      height: 230px;
+      background: #ff4b00;
+      filter: blur(90px);
+      opacity: 0.45;
+      position: absolute;
+      top: 120px;
+      left: 80px;
+    }
+
+    .circle {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff8a00, #ff2500);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 70px;
+      margin: 70px auto 35px;
+      box-shadow: 0 0 45px rgba(255, 72, 0, 0.8);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 span {
+      color: #ffb07a;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-top: 14px;
+      color: #d7dbe8;
+      font-size: 17px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .call-btn {
+      margin-top: 60px;
+      width: 100%;
+      height: 90px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #ff6538, #ff3b00);
+      color: white;
+      font-size: 25px;
+      font-weight: bold;
+      box-shadow: 0 12px 35px rgba(255, 65, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .cards {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      height: 105px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff9b00, #ff3b00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 31px;
+      box-shadow: 0 0 22px rgba(255, 80, 0, 0.7);
+      flex-shrink: 0;
+    }
+
+    .blue {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      box-shadow: 0 0 22px rgba(0, 170, 255, 0.7);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #111;
+    }
+
+    .card p {
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone">
+    <div class="close">×</div>
+    <div class="glow"></div>
+
+    <div class="circle">☎</div>
+
+    <h1>Emergency <span>SOS</span></h1>
+    <p class="subtitle">Quick access to emergency services</p>
+
+    <button class="call-btn">
+      ☎ Call 911
+    </button>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon-box">👥</div>
+        <div>
+          <h3>Call Emergency Contact</h3>
+          <p>John Doe +1 (555) 123-4567</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon-box blue">📍</div>
+        <div>
+          <h3>Share Live Location</h3>
+          <p>Send location to trusted contacts</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

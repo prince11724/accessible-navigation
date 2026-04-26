@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Navigation App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050814;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .phone {
+      width: 390px;
+      height: 760px;
+      background: #050814;
+      border-radius: 24px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      color: white;
+      box-shadow: 0 0 40px rgba(0, 120, 255, 0.3);
+    }
+
+    .screen {
+      height: 760px;
+      padding: 24px;
+      position: relative;
+      scroll-snap-align: start;
+      background: radial-gradient(circle at center, #071b45, #050814 65%);
+    }
+
+    .top-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .arrival {
+      color: #a8b3c7;
+      font-size: 14px;
+    }
+
+    .safe-btn {
+      background: #00c978;
+      color: #02120b;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .location {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .progress {
+      flex: 1;
+      height: 7px;
+      background: #14213d;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      width: 62%;
+      height: 100%;
+      background: linear-gradient(90deg, #1e90ff, #00d084);
+    }
+
+    .distance {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .alert {
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .construction {
+      border: 2px solid #c77b00;
+    }
+
+    .weather {
+      border: 2px solid #008cff;
+    }
+
+    .map-area {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 430px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 90px;
+      color: #0877ff;
+    }
+
+    .instruction {
+      position: absolute;
+      top: 285px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      color: #95a8cf;
+    }
+
+    .bottom-pill {
+      position: absolute;
+      top: 350px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 80, 255, 0.18);
+      color: #1d73ff;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    .stats {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 105px;
+      height: 72px;
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 14px;
+      font-size: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      color: #00d084;
+      font-size: 18px;
+    }
+
+    .controls {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .control {
+      height: 78px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .control span {
+      font-size: 24px;
+    }
+
+    .voice { background: #3b4dff; }
+    .audio { background: #00995a; }
+    .report { background: #ff4444; }
+    .more { background: #444; }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="phone">
+    <div class="screen">
+
+      <div class="top-info">
+        <div class="arrival">Arrive in 12 min</div>
+        <div class="safe-btn">SAFE</div>
+      </div>
+
+      <div class="location">Heading to Destination</div>
+
+      <div class="progress-box">
+        <div class="progress"><span></span></div>
+        <div class="distance">2.3 km</div>
+      </div>
+
+      <div class="alert construction">
+        🚧 Roadwork ahead
+      </div>
+
+      <div class="alert weather">
+        🌧 Rain expected
+      </div>
+
+      <div class="map-area">
+        <div class="arrow">↑</div>
+        <div class="instruction">Go Straight</div>
+        <div class="bottom-pill">Next turn in 500m</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">Speed <strong>42 km/h</strong></div>
+        <div class="stat">ETA <strong>12 min</strong></div>
+        <div class="stat">Distance <strong>2.3 km</strong></div>
+      </div>
+
+      <div class="controls">
+  <div class="control voice" onclick="go('listening.html')">
+    <span>🎤</span>Voice
+  </div>
+
+  <div class="control audio" onclick="go('sound.html')">
+    <span>🔊</span>Sound
+  </div>
+
+  <div class="control report" onclick="go('report.html')">
+    <span>⚠️</span>Report
+  </div>
+
+  <div class="control more" onclick="go('settings.html')">
+    <span>⋯</span>More
+  </div>
+</div>
+
+  <script>
+function go(page) {
+    window.location.href = page;
+}
+  </script>
+</body>
+</html>

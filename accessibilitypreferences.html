@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility Preferences</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #050816;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 720px;
+      background: radial-gradient(circle at top right, #101f46, #050816 55%);
+      padding: 28px 24px;
+      border-radius: 28px;
+      box-shadow: 0 0 40px rgba(0, 102, 255, 0.3);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .progress {
+      width: 90px;
+      height: 6px;
+      background: #12182b;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #246bff, #9b5cff);
+      border-radius: 20px;
+    }
+
+    .step {
+      color: #9aa3b8;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    h1 span {
+      color: #4f8cff;
+    }
+
+    .subtitle {
+      color: #9aa3b8;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    /* Example cards (optional UI section) */
+    .option {
+      background: #0f1629;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #1f2a4a;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      border-color: #4f8cff;
+      transform: translateY(-2px);
+    }
+
+    .option-title {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: #9aa3b8;
+      margin-top: 4px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #246bff, #9b5cff);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="screen">
+    
+    <!-- Top -->
+    <div class="top">
+      <div class="progress"><span></span></div>
+      <div class="step">Step 3/4</div>
+    </div>
+
+    <!-- Heading -->
+    <h1>Accessibility <span>Preferences</span></h1>
+    <p class="subtitle">Customize your experience</p>
+
+    <!-- Options -->
+  <div class="option" onclick="toggleOption(this, 'largeText')">
+  <div class="option-title">Larger Text</div>
+  <div class="option-desc">Increase font size for better readability</div>
+</div>
+
+<div class="option" onclick="toggleOption(this, 'highContrast')">
+  <div class="option-title">High Contrast</div>
+  <div class="option-desc">Improve visibility with stronger colors</div>
+</div>
+
+<div class="option" onclick="toggleOption(this, 'reduceMotion')">
+  <div class="option-title">Reduce Motion</div>
+  <div class="option-desc">Minimize animations and transitions</div>
+</div>
+
+   <button class="btn" onclick="go('dashboard.html')">
+  Continue to Dashboard
+</button>
+</div>
+<script>
+let synth = window.speechSynthesis;
+let recognition;
+let isSpeaking = false;
+
+/* ---------- TEXT TO SPEECH ---------- */
+function speak(text) {
+  if (synth.speaking) {
+    synth.cancel(); // prevent glitch overlap
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 1;
+  utterance.pitch = 1;
+  utterance.lang = "en-US";
+
+  isSpeaking = true;
+
+  utterance.onend = () => {
+    isSpeaking = false;
+  };
+
+  synth.speak(utterance);
+}
+
+/* ---------- READ SCREEN ---------- */
+function readScreen() {
+  const title = document.querySelector("h1").innerText;
+  const subtitle = document.querySelector(".subtitle").innerText;
+
+  const options = Array.from(document.querySelectorAll(".option-title"))
+    .map(opt => opt.innerText)
+    .join(", ");
+
+  const fullText = `${title}. ${subtitle}. Available options are: ${options}.`;
+
+  speak(fullText);
+}
+
+/* ---------- TOGGLE OPTION ---------- */
+function toggleOption(el, name) {
+  el.classList.toggle("active");
+
+  const isActive = el.classList.contains("active");
+
+  speak(`${name} ${isActive ? "enabled" : "disabled"}`);
+}
+
+/* ---------- SPEECH RECOGNITION ---------- */
+function startListening() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Speech Recognition not supported in this browser");
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    const command = event.results[0][0].transcript.toLowerCase();
+    handleCommand(command);
+  };
+
+  recognition.onerror = function(event) {
+    console.error("Speech recognition error:", event.error);
+  };
+
+  recognition.start();
+}
+
+/* ---------- COMMAND HANDLER ---------- */
+function handleCommand(command) {
+  console.log("User said:", command);
+
+  if (command.includes("large text")) {
+    toggleOption(document.querySelectorAll(".option")[0], "Large Text");
+  }
+
+  else if (command.includes("high contrast")) {
+    toggleOption(document.querySelectorAll(".option")[1], "High Contrast");
+  }
+
+  else if (command.includes("reduce motion")) {
+    toggleOption(document.querySelectorAll(".option")[2], "Reduce Motion");
+  }
+
+  else if (command.includes("continue")) {
+    speak("Opening dashboard");
+    setTimeout(() => go("dashboard.html"), 1200);
+  }
+
+  else if (command.includes("read")) {
+    readScreen();
+  }
+
+  else {
+    speak("Command not recognized");
+  }
+}
+
+/* ---------- BUTTON NAVIGATION ---------- */
+function go(page) {
+  window.location.href = page;
+}
+
+/* ---------- AUTO READ ON LOAD ---------- */
+window.onload = () => {
+  setTimeout(readScreen, 800);
+};
+
+/* ---------- LISTEN ON DOUBLE TAP ---------- */
+document.body.addEventListener("dblclick", () => {
+  if (!isSpeaking) {
+    startListening();
+  }
+});
+</script>
+</body>
+</html>
